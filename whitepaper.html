@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sleepy Pier: whitepaper</title>
+<meta name="description" content="O whitepaper do Sleepy Pier: a ilha flutuante, as peças, a viagem dos barcos, os peixes raros, as tempestades e o lixo no mar.">
+<meta name="theme-color" content="#24448f">
+<link rel="icon" href="img/marca/perfil-x.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@500;600;700&display=swap">
+<style>
+/* O whitepaper é um corte da ilha: a página desce do céu do entardecer, passa pela vila, pela linha d'água e pelo fundo do mar,
+   e termina na rocha de baixo, sobre o mar de nuvens. Cada seção mora numa camada; a régua da esquerda mostra em qual você está. */
+:root {
+  --tinta: #fff6e0;
+  --tinta-calma: #d6dcf2;
+  --lanterna: #ffcb5c;
+  --contorno: #140d2c;
+  --vila-tinta: #24163a;
+  --f-pixel: "Pixelify Sans", "Courier New", monospace;
+  --f-texto: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --entalhe: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+  --entalhe-p: polygon(3px 0, calc(100% - 3px) 0, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 0 calc(100% - 3px), 0 3px);
+  --coluna: 40rem;
+  --margem: clamp(1.25rem, 5vw, 4rem);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: #24448f; scroll-behavior: smooth; }
+body { margin: 0; color: var(--tinta); font-family: var(--f-texto); font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--f-pixel); font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 4.2vw, 2.85rem); line-height: 1.08; margin-bottom: 1.1rem; text-shadow: 0 3px 0 rgba(20, 13, 44, 0.35); }
+h3 { font-size: 1.3rem; line-height: 1.2; margin-bottom: 0.35rem; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+a { color: var(--lanterna); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--lanterna); outline-offset: 3px; }
+img { max-width: 100%; height: auto; }
+.px { image-rendering: pixelated; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.pular { position: fixed; left: 1rem; top: -4rem; z-index: 50; background: var(--lanterna); color: var(--contorno); padding: 0.5rem 0.9rem; font-family: var(--f-pixel); font-weight: 600; }
+.pular:focus { top: 1rem; }
+
+/* ---------- botões, os mesmos do site ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--f-pixel); font-size: 1.15rem; font-weight: 600; line-height: 1.2;
+  padding: 0.6rem 1.1rem 0.8rem; text-decoration: none; white-space: nowrap; clip-path: var(--entalhe-p);
+  transition: transform 0.06s, filter 0.12s;
+}
+.btn:hover { filter: brightness(1.08) saturate(1.08); transform: translateY(-1px); }
+.btn:active { transform: translateY(2px); }
+.btn-p { color: #2a1403; background: linear-gradient(180deg, #ffcb7c 0, #ffa64d 46%, #f28a2c 100%); box-shadow: inset 0 2px 0 #ffe6b4, inset 0 -4px 0 #b65d17, 0 0 0 2px #170c04; }
+.btn-calmo { color: var(--tinta); background: linear-gradient(180deg, #4a63b4, #2f4186); box-shadow: inset 0 2px 0 #7d95e0, inset 0 -4px 0 #1b2756, 0 0 0 2px #070b1e; }
+
+/* ---------- camadas: cada seção tem o seu trecho do degradê, e a de baixo começa onde a de cima termina ---------- */
+.camada { position: relative; padding: clamp(3.5rem, 7vw, 5.5rem) var(--margem); background: linear-gradient(180deg, var(--de), var(--ate)); }
+/* tudo alinha pela mesma borda esquerda: os blocos abaixo só mexem na margem de cima e de baixo (margin-block), nunca na esquerda */
+.camada > * { max-width: var(--coluna); margin-left: max(0px, calc((100% - 64rem) / 2)); }
+.camada > .largo { max-width: 64rem; }
+.camada > :last-child { margin-bottom: 0; }
+
+.ceu { --de: #1d3a83; --ate: #4a5aa6; padding-top: 2.5rem; }
+.horizonte { --de: #4a5aa6; --ate: #b98aa2; }
+.vila { --de: #b98aa2; --ate: #efc596; color: var(--vila-tinta); padding-bottom: 3rem; }
+.vila h2 { text-shadow: 0 3px 0 rgba(255, 246, 224, 0.5); }
+.vila a { color: #6a2d08; }
+.superficie { --de: #2a73b3; --ate: #1f5c99; }
+.meia-agua { --de: #1f5c99; --ate: #164679; }
+.fundo { --de: #164679; --ate: #0f2f5e; }
+.fundo-2 { --de: #0f2f5e; --ate: #0c2350; }
+.tempestade { --de: #0c2350; --ate: #1c2236; }
+.lixo { --de: #1c2236; --ate: #15283a; }
+.som { --de: #15283a; --ate: #0f1c30; }
+.rocha { --de: #3b2a22; --ate: #2a1d17; }
+
+/* a linha d'água entre a vila e o mar: a crista em pixel, como no jogo */
+.linha-dagua { height: 28px; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' shape-rendering='crispEdges'%3E%3Cpath fill='%23e6f8ff' d='M0 12h8v2H0zM14 10h8v2h-8z'/%3E%3Cpath fill='%238fd0f2' d='M8 12h6v2H8zM22 10h6v2h-6zM0 14h28v2H0z'/%3E%3Cpath fill='%233f8fd0' d='M0 16h28v12H0z'/%3E%3Cpath fill='%23e6f8ff' d='M4 20h3v1H4zM18 23h4v1h-4z'/%3E%3C/svg%3E") repeat-x 0 0 / 28px 28px,
+  linear-gradient(180deg, #efc596 50%, #2a73b3 50%); }
+/* a borda de baixo da ilha: a rocha começa em dentes, como as pontas que pendem no 3D */
+.borda-rocha { height: 36px; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='36' shape-rendering='crispEdges'%3E%3Cpath fill='%233b2a22' d='M0 36V20h4v-6h6v-8h6v10h8v-12h6v8h6V6h6v8h6v22z'/%3E%3Cpath fill='%23584034' d='M4 20h6v2H4zM16 16h8v2h-8zM30 12h6v2h-6zM42 14h6v2h-6z'/%3E%3C/svg%3E") repeat-x 0 0 / 48px 36px,
+  #0f1c30; }
+
+/* ---------- régua: as camadas da ilha, do céu à rocha ---------- */
+.regua { position: fixed; left: clamp(0.5rem, 1.4vw, 1.25rem); top: 50%; transform: translateY(-50%); z-index: 30;
+  background: rgba(7, 12, 34, 0.62); padding: 0.75rem 0.7rem; clip-path: var(--entalhe-p); }
+.regua ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; position: relative; }
+.regua ol::before { content: ""; position: absolute; left: 5px; top: 0.6rem; bottom: 0.6rem; width: 2px; background: rgba(214, 220, 242, 0.3); }
+.regua a { display: flex; align-items: center; gap: 0.6rem; padding: 0.2rem 0.3rem 0.25rem 0; color: var(--tinta-calma); text-decoration: none; font-family: var(--f-pixel); font-weight: 500; font-size: 0.95rem; }
+.regua a::before { content: ""; width: 12px; height: 12px; flex: none; background: #2a3876; box-shadow: 0 0 0 2px rgba(214, 220, 242, 0.45); position: relative; }
+.regua a:hover { color: #fff; }
+.regua a[aria-current="true"] { color: var(--lanterna); }
+.regua a[aria-current="true"]::before { background: var(--lanterna); box-shadow: 0 0 0 2px #6b4a10, 0 0 12px rgba(255, 203, 92, 0.6); }
+@media (max-width: 1180px) { .regua span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .regua { padding: 0.7rem 0.55rem; } }
+@media (max-width: 820px) { .regua { display: none; } }
+
+/* ---------- topo e abertura ---------- */
+.topo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; max-width: 64rem !important; margin-bottom: clamp(2rem, 6vw, 4rem); }
+.topo .voltar { font-family: var(--f-pixel); font-weight: 500; font-size: 1.05rem; color: var(--tinta); text-decoration: none; }
+.topo .voltar:hover { color: var(--lanterna); text-decoration: underline; }
+.abertura { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; max-width: 72rem !important; }
+.abertura h1 { margin-bottom: 1.4rem; }
+.abertura h1 img { display: block; width: min(100%, 27rem); }
+.abertura .lead { font-size: 1.25rem; line-height: 1.5; color: #fff; }
+.abertura .data { font-size: 0.95rem; color: var(--tinta-calma); }
+.acoes { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.6rem; }
+.ilha { margin: 0; }
+.ilha img { display: block; width: 100%;
+  -webkit-mask-image: radial-gradient(ellipse 62% 60% at 54% 52%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 62% 60% at 54% 52%, #000 62%, transparent 100%); }
+@media (prefers-reduced-motion: no-preference) {
+  .ilha img { animation: boia 7s ease-in-out infinite; }
+  @keyframes boia { 50% { transform: translateY(-10px); } }
+}
+@media (max-width: 860px) { .abertura { grid-template-columns: 1fr; } .ilha { order: -1; margin: -1rem calc(var(--margem) * -1) 0; } }
+
+/* ---------- figuras com o canto recortado das placas do site ---------- */
+.quadro { margin-block: 2rem; margin-right: 0; }
+.quadro .moldura { background: var(--contorno); padding: 4px; clip-path: var(--entalhe); }
+.quadro img { display: block; width: 100%; clip-path: var(--entalhe); }
+.quadro figcaption { font-size: 0.95rem; margin-top: 0.6rem; opacity: 0.9; }
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.par .quadro { margin-inline: 0; }
+@media (max-width: 700px) { .par { grid-template-columns: 1fr; } }
+
+/* ---------- peças ---------- */
+.pecas { list-style: none; padding: 0; margin-block: 2rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.pecas li { display: grid; gap: 0.5rem; align-content: start; }
+.pecas img { height: 96px; width: auto; object-fit: contain; justify-self: start; }
+.pecas p { margin: 0; font-size: 1rem; }
+@media (max-width: 640px) { .pecas { grid-template-columns: 1fr; } .pecas li { grid-template-columns: 112px 1fr; align-items: center; } .pecas li h3 { grid-column: 2; } .pecas li p { grid-column: 2; } .pecas li img { grid-row: 1 / span 2; } }
+
+.tabela { overflow-x: auto; margin-block: 1.5rem; }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 0.98rem; }
+th, td { text-align: left; padding: 0.55rem 0.75rem; vertical-align: middle; }
+thead th { font-family: var(--f-pixel); font-weight: 600; font-size: 1.02rem; border-bottom: 2px solid rgba(255, 246, 224, 0.45); }
+tbody tr + tr td, tbody tr + tr th { border-top: 1px solid rgba(255, 246, 224, 0.16); }
+tbody th { font-family: var(--f-pixel); font-weight: 600; white-space: nowrap; }
+caption { caption-side: bottom; text-align: left; font-size: 0.95rem; padding-top: 0.75rem; color: var(--tinta-calma); }
+.rar { display: inline-flex; align-items: center; gap: 0.55rem; }
+.rar::before { content: ""; width: 12px; height: 12px; background: var(--c); box-shadow: 0 0 0 2px var(--contorno); }
+.com-icone { display: flex; align-items: center; gap: 0.6rem; white-space: nowrap; }
+.com-icone img { width: 52px; height: 40px; object-fit: contain; }
+
+/* ---------- a viagem: cinco passos que voltam ao primeiro ---------- */
+.ciclo { list-style: none; padding: 0; margin: 2.25rem 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; counter-reset: passo; position: relative; }
+.ciclo li { counter-increment: passo; position: relative; padding: 0.9rem 0.85rem 1rem; background: rgba(7, 20, 52, 0.45); clip-path: var(--entalhe); }
+.ciclo li::before { content: counter(passo); display: block; font-family: var(--f-pixel); font-weight: 700; font-size: 1.8rem; line-height: 1; color: var(--lanterna); margin-bottom: 0.4rem; }
+.ciclo li.voce { background: rgba(255, 203, 92, 0.16); box-shadow: inset 0 0 0 2px rgba(255, 203, 92, 0.7); }
+.ciclo h3 { font-size: 1.15rem; }
+.ciclo p { margin: 0; font-size: 0.93rem; line-height: 1.45; }
+/* a volta: sai do meio do passo 5, corre por baixo da fila e sobe com a seta no meio do passo 1 */
+.volta { position: relative; height: 18px; margin: 0.35rem 10% 2.6rem; border: 2px solid rgba(214, 220, 242, 0.6); border-top: 0; }
+.volta::before { content: ""; position: absolute; left: -9px; top: -10px; border: 8px solid transparent; border-bottom-color: rgba(214, 220, 242, 0.85); border-top: 0; }
+.volta span { position: absolute; left: 50%; top: calc(100% + 0.3rem); transform: translateX(-50%); white-space: nowrap; font-family: var(--f-pixel); font-size: 1rem; color: var(--tinta-calma); }
+.ciclo-largo { max-width: 64rem !important; }
+.legenda-ciclo { font-size: 0.95rem; color: var(--tinta-calma); margin-top: 1rem; }
+@media (max-width: 900px) { .ciclo { grid-template-columns: 1fr 1fr; } .volta { display: none; } }
+@media (max-width: 520px) { .ciclo { grid-template-columns: 1fr; } }
+
+.personagem { display: grid; grid-template-columns: 120px 1fr; gap: 1.25rem; align-items: center; margin-block: 2.5rem 0; padding: 1.25rem; background: rgba(7, 20, 52, 0.42); clip-path: var(--entalhe); }
+.personagem img { width: 120px; }
+.personagem p { margin: 0; }
+.personagem h3 { margin-bottom: 0.4rem; }
+@media (max-width: 520px) { .personagem { grid-template-columns: 1fr; } }
+
+/* ---------- peixes raros ---------- */
+.peixes { list-style: none; padding: 0; margin-block: 2rem; display: grid; gap: 0.55rem; }
+.peixes li { display: grid; grid-template-columns: 84px 11.5rem minmax(0, 1fr) 4.5rem; align-items: center; gap: 0.9rem; }
+.peixes img { width: 84px; height: 40px; object-fit: contain; }
+.peixes .nome { font-family: var(--f-pixel); font-weight: 600; font-size: 1.05rem; }
+.peixes .barra { height: 12px; background: rgba(255, 246, 224, 0.12); }
+.peixes .barra i { display: block; height: 100%; width: var(--p); background: rgba(255, 246, 224, 0.72); }
+.peixes .pct { font-family: var(--f-pixel); font-size: 1.02rem; text-align: right; }
+.peixes li.joia .barra i { background: var(--lanterna); min-width: 4px; }
+.peixes li.joia .nome, .peixes li.joia .pct { color: var(--lanterna); }
+@media (max-width: 640px) { .peixes li { grid-template-columns: 64px 1fr 3.8rem; } .peixes .barra { grid-column: 2 / span 2; grid-row: 2; } .peixes img { width: 64px; grid-row: span 2; } }
+
+.lista { padding-left: 1.2rem; margin-block: 0 1.2rem; }
+.lista li { margin-bottom: 0.35rem; }
+.lista li::marker { color: var(--lanterna); }
+
+/* ---------- rodapé: embaixo da rocha, o mar de nuvens ---------- */
+.nuvens { position: relative; padding: clamp(3.5rem, 8vw, 6rem) var(--margem) 3rem; color: var(--vila-tinta);
+  background: linear-gradient(180deg, #7d7cb6 0, #c99aa6 38%, #f6c690 100%); }
+.nuvens::before { content: ""; position: absolute; inset: 0 0 auto; height: 40px; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='40' shape-rendering='crispEdges'%3E%3Cpath fill='%232a1d17' d='M0 0h64v6h-8v6h-6v8h-6v-6h-8v8h-8v-6h-6v10h-6v-8H8v-6H0z'/%3E%3C/svg%3E") repeat-x 0 0 / 64px 40px; }
+.nuvens .dentro { max-width: 64rem; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.nuvens img { width: min(22rem, 100%); }
+.nuvens p { margin: 0; font-size: 1rem; }
+.nuvens a { color: var(--vila-tinta); font-weight: 700; }
+</style>
+</head>
+<body>
+<a class="pular" href="#visao">Pular para o texto</a>
+
+<nav class="regua" aria-label="Camadas da ilha">
+  <ol>
+    <li><a href="#ceu" data-camada="ceu"><span>Céu</span></a></li>
+    <li><a href="#vila" data-camada="vila"><span>Vila</span></a></li>
+    <li><a href="#pecas" data-camada="superficie"><span>Superfície</span></a></li>
+    <li><a href="#viagem" data-camada="meia-agua"><span>Meia-água</span></a></li>
+    <li><a href="#raros" data-camada="fundo"><span>Fundo</span></a></li>
+    <li><a href="#aberto" data-camada="rocha"><span>Rocha</span></a></li>
+  </ol>
+</nav>
+
+<main>
+  <section class="camada ceu" id="ceu" data-camada="ceu" aria-label="Abertura">
+    <div class="topo">
+      <a class="voltar" href="./">Voltar ao site</a>
+      <a class="btn btn-p" href="./#jogar">Jogar a demo</a>
+    </div>
+    <div class="abertura">
+      <div>
+        <h1><img class="px" src="img/marca/logo-com-frase.png" width="1110" height="258" alt="Sleepy Pier: fish while you sleep"></h1>
+        <p class="lead">Um jogo idle de pesca numa ilha que flutua sobre as nuvens. Você monta a frota, manda os barcos para o mar e eles pescam sozinhos, até com o jogo fechado.</p>
+        <p class="data">Whitepaper, novembro de 2026. A economia do jogo vai ter um documento próprio.</p>
+      </div>
+      <figure class="ilha">
+        <img src="img/cenas/ilha-entardecer.png" width="1600" height="900" alt="A ilha do jogo no entardecer: um aquário de vidro flutuando sobre nuvens douradas, com a vila no fundo, o farol no meio do mar e águas-vivas brilhando dentro da água.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="camada horizonte" id="visao" data-camada="ceu" aria-labelledby="t-visao">
+    <h2 id="t-visao">Um porto que pesca enquanto você dorme</h2>
+    <p>Sleepy Pier é um jogo idle de pesca. Você cuida de um pequeno porto: arma os barcos, escolhe quem pesca e decide a hora de sair para o mar. A pesca acontece sozinha, com o jogo aberto ou fechado.</p>
+    <p>O jogo segue o estilo dos jogos web3 de 2021, como Bomb Crypto e CryptoCars: peças colecionáveis tiradas de caixas, cinco raridades e uma rotina curta de cuidados.</p>
+    <p>Uma visita leva poucos minutos. Você confere o que a frota trouxe, cuida das peças e manda os barcos de volta. O resto acontece sem você, por até 7 dias.</p>
+  </section>
+
+  <section class="camada vila" id="vila" data-camada="vila" aria-labelledby="t-vila">
+    <h2 id="t-vila">Uma ilha-aquário sobre as nuvens</h2>
+    <p>Tudo acontece numa ilha pequena que flutua sobre um mar de nuvens. A ilha é um aquário: a parede de vidro mostra o mar por dentro, com algas, peixes e águas-vivas que brilham no escuro.</p>
+    <p>No fundo fica a vila, com casinhas coloridas, palmeiras, a igreja e a feira. Na frente, o trapiche de madeira onde os barcos atracam. No meio do mar, um farol listrado de vermelho e branco numa ilhota.</p>
+    <div class="par largo">
+      <figure class="quadro"><div class="moldura"><img src="img/cenas/vila.png" width="1600" height="900" loading="lazy" alt="A vila no entardecer: casinhas coloridas, a igreja com torre, a feira de toldo listrado e o cais com os postes acesos."></div><figcaption>A vila e a feira, de frente para o cais.</figcaption></figure>
+      <figure class="quadro"><div class="moldura"><img src="img/cenas/farol.png" width="1600" height="900" loading="lazy" alt="O farol listrado de vermelho e branco numa ilhota com palmeira, com a vila ao fundo."></div><figcaption>O farol, que acende à noite e na tempestade.</figcaption></figure>
+    </div>
+    <p>O dia e a noite seguem o relógio do jogo. À noite acendem as janelas, as lanternas e o farol, e o plâncton brilha na água. Dá para fixar a hora em dia, entardecer ou noite, e girar e aproximar a ilha como quiser. O jogo também tem uma visão 2D em pixel art, em corte, com o fundo do mar à mostra.</p>
+  </section>
+
+  <div class="linha-dagua" aria-hidden="true"></div>
+
+  <section class="camada superficie" id="pecas" data-camada="superficie" aria-labelledby="t-pecas">
+    <h2 id="t-pecas">Barco, pescador e vara</h2>
+    <p>Cada vaga do trapiche leva um conjunto de três peças. Cada peça sai de uma caixa com uma de cinco raridades, e quanto mais rara, mais forte.</p>
+    <ul class="pecas largo">
+      <li><img class="px" src="img/pecas/barco-raro.png" width="400" height="288" alt=""><h3>Barco</h3><p>Define quanto peixe cabe, em toneladas. O barco só volta quando enche.</p></li>
+      <li><img class="px" src="img/pecas/pescador-raro.png" width="260" height="260" alt=""><h3>Pescador</h3><p>Define a velocidade da pesca, em toneladas por hora.</p></li>
+      <li><img class="px" src="img/pecas/vara-raro.png" width="280" height="280" alt=""><h3>Vara</h3><p>Define a chance de fisgar um peixe raro a cada tonelada.</p></li>
+    </ul>
+    <div class="tabela largo">
+      <table>
+        <caption>Cada peça sorteia o seu valor dentro da faixa da raridade.</caption>
+        <thead><tr><th scope="col">Raridade</th><th scope="col">Barco (carga)</th><th scope="col">Pescador (velocidade)</th><th scope="col">Vara (raro por tonelada)</th><th scope="col">Chance na caixa</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="rar" style="--c:#9AA0A6">Comum</span></th><td><span class="com-icone"><img class="px" src="img/pecas/barco-comum.png" width="400" height="288" alt="" loading="lazy">28 a 32 t</span></td><td><span class="com-icone"><img class="px" src="img/pecas/pescador-comum.png" width="260" height="260" alt="" loading="lazy">1,62 a 1,82 t/h</span></td><td><span class="com-icone"><img class="px" src="img/pecas/vara-comum.png" width="280" height="280" alt="" loading="lazy">2,0 a 2,4%</span></td><td>50%</td></tr>
+          <tr><th scope="row"><span class="rar" style="--c:#4CAF50">Incomum</span></th><td><span class="com-icone"><img class="px" src="img/pecas/barco-incomum.png" width="400" height="288" alt="" loading="lazy">32 a 36 t</span></td><td><span class="com-icone"><img class="px" src="img/pecas/pescador-incomum.png" width="260" height="260" alt="" loading="lazy">1,84 a 2,08 t/h</span></td><td><span class="com-icone"><img class="px" src="img/pecas/vara-incomum.png" width="280" height="280" alt="" loading="lazy">2,3 a 2,7%</span></td><td>28%</td></tr>
+          <tr><th scope="row"><span class="rar" style="--c:#2196F3">Raro</span></th><td><span class="com-icone"><img class="px" src="img/pecas/barco-raro.png" width="400" height="288" alt="" loading="lazy">37 a 42 t</span></td><td><span class="com-icone"><img class="px" src="img/pecas/pescador-raro.png" width="260" height="260" alt="" loading="lazy">2,10 a 2,37 t/h</span></td><td><span class="com-icone"><img class="px" src="img/pecas/vara-raro.png" width="280" height="280" alt="" loading="lazy">2,6 a 3,0%</span></td><td>15%</td></tr>
+          <tr><th scope="row"><span class="rar" style="--c:#A335EE">Épico</span></th><td><span class="com-icone"><img class="px" src="img/pecas/barco-epico.png" width="400" height="288" alt="" loading="lazy">44 a 50 t</span></td><td><span class="com-icone"><img class="px" src="img/pecas/pescador-epico.png" width="260" height="260" alt="" loading="lazy">2,51 a 2,83 t/h</span></td><td><span class="com-icone"><img class="px" src="img/pecas/vara-epico.png" width="280" height="280" alt="" loading="lazy">2,9 a 3,3%</span></td><td>6%</td></tr>
+          <tr><th scope="row"><span class="rar" style="--c:#FF9800">Lendário</span></th><td><span class="com-icone"><img class="px" src="img/pecas/barco-lendario.png" width="400" height="288" alt="" loading="lazy">54 a 60 t</span></td><td><span class="com-icone"><img class="px" src="img/pecas/pescador-lendario.png" width="260" height="260" alt="" loading="lazy">3,06 a 3,45 t/h</span></td><td><span class="com-icone"><img class="px" src="img/pecas/vara-lendario.png" width="280" height="280" alt="" loading="lazy">3,2 a 3,6%</span></td><td>1%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Quem abre 30 caixas do mesmo tipo sem tirar Épico ou Lendário ganha um Épico na seguinte. Três peças do mesmo tipo e da mesma raridade se fundem numa peça da raridade de cima. O trapiche começa com uma vaga e chega a três.</p>
+  </section>
+
+  <section class="camada meia-agua" id="viagem" data-camada="meia-agua" aria-labelledby="t-viagem">
+    <h2 id="t-viagem">Você só aperta Zarpar</h2>
+    <p>Com as três peças na vaga, o barco sai e só volta quando a carga enche. A ida, a pesca e a volta acontecem sozinhas, com o jogo aberto ou fechado.</p>
+    <div class="ciclo-largo">
+      <ol class="ciclo">
+        <li class="voce"><h3>Zarpar</h3><p>Você manda o barco. Casco e energia precisam estar acima de 20%.</p></li>
+        <li><h3>Ida</h3><p>30 minutos até o pesqueiro, sem pescar.</p></li>
+        <li><h3>Pesca</h3><p>Até encher a carga. Cada tonelada sorteia um peixe raro.</p></li>
+        <li><h3>Volta</h3><p>30 minutos. Volta antes se o casco ou a energia zerarem, ou se você recolher.</p></li>
+        <li class="voce"><h3>Descarga</h3><p>O peixe vai para o armazém. Você cuida das peças e zarpa de novo.</p></li>
+      </ol>
+      <div class="volta" aria-hidden="true"><span>e zarpa de novo</span></div>
+      <p class="legenda-ciclo">Os passos com borda dourada são os seus. Os outros correm sozinhos, por até 7 dias sem abrir o jogo.</p>
+    </div>
+    <figure class="quadro largo"><div class="moldura"><img src="img/cenas/barco-no-mar.png" width="1600" height="900" loading="lazy" alt="Um barco de pesca com vela no mar, perto do farol, com a rede baixada na água."></div><figcaption>Um barco lendário pescando perto do farol.</figcaption></figure>
+    <aside class="personagem" aria-labelledby="t-sardinha">
+      <img class="px" src="img/personagens/seu-sardinha.png" width="260" height="260" alt="Seu Sardinha: chapéu de palha amarelo, barba branca, camisa creme e um balde com peixe.">
+      <div>
+        <h3 id="t-sardinha">Seu Sardinha</h3>
+        <p>É o pescador grátis de quem ainda não tem peças. Fica sentado na ponta do trapiche e pesca 0,4 tonelada por hora sozinho, sem barco, sem cansar e sem peixe raro. Na tempestade, ele se abriga no barracão.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="camada fundo" id="raros" data-camada="fundo" aria-labelledby="t-raros">
+    <h2 id="t-raros">Dez peixes raros, do camarão à baleia</h2>
+    <p>Além do peixe comum, medido em toneladas, a frota pode fisgar dez peixes raros. A vara dá a chance de raro a cada tonelada, e a espécie é sorteada nesta proporção:</p>
+    <ul class="peixes largo">
+      <li><img class="px" src="img/peixes/camarao-rosa.png" alt="" loading="lazy"><span class="nome">Camarão-rosa</span><span class="barra"><i style="--p:100%"></i></span><span class="pct">30%</span></li>
+      <li><img class="px" src="img/peixes/sardinha-dourada.png" alt="" loading="lazy"><span class="nome">Sardinha-dourada</span><span class="barra"><i style="--p:73.3%"></i></span><span class="pct">22%</span></li>
+      <li><img class="px" src="img/peixes/lagosta.png" alt="" loading="lazy"><span class="nome">Lagosta</span><span class="barra"><i style="--p:50%"></i></span><span class="pct">15%</span></li>
+      <li><img class="px" src="img/peixes/polvo.png" alt="" loading="lazy"><span class="nome">Polvo</span><span class="barra"><i style="--p:36.7%"></i></span><span class="pct">11%</span></li>
+      <li><img class="px" src="img/peixes/garoupa.png" alt="" loading="lazy"><span class="nome">Garoupa</span><span class="barra"><i style="--p:26.7%"></i></span><span class="pct">8%</span></li>
+      <li><img class="px" src="img/peixes/peixe-espada.png" alt="" loading="lazy"><span class="nome">Peixe-espada</span><span class="barra"><i style="--p:18.3%"></i></span><span class="pct">5,5%</span></li>
+      <li><img class="px" src="img/peixes/atum-azul.png" alt="" loading="lazy"><span class="nome">Atum-azul</span><span class="barra"><i style="--p:13.3%"></i></span><span class="pct">4%</span></li>
+      <li><img class="px" src="img/peixes/arraia-manta.png" alt="" loading="lazy"><span class="nome">Arraia-manta</span><span class="barra"><i style="--p:8.3%"></i></span><span class="pct">2,5%</span></li>
+      <li><img class="px" src="img/peixes/tubarao-martelo.png" alt="" loading="lazy"><span class="nome">Tubarão-martelo</span><span class="barra"><i style="--p:5%"></i></span><span class="pct">1,5%</span></li>
+      <li class="joia"><img class="px" src="img/peixes/baleia-jubarte.png" alt="" loading="lazy"><span class="nome">Baleia-jubarte</span><span class="barra"><i style="--p:1.7%"></i></span><span class="pct">0,5%</span></li>
+    </ul>
+    <p>A baleia-jubarte é o raro mais difícil: vem uma vez a cada 200. Quando um raro é fisgado, o peixe pula brilhando e a água acende em volta, com um anel de luz e faíscas maiores quanto mais raro ele for.</p>
+  </section>
+
+  <section class="camada fundo-2" id="cuidados" data-camada="fundo" aria-labelledby="t-cuidados">
+    <h2 id="t-cuidados">Tudo gasta, tudo tem conserto</h2>
+    <p>Cada peça gasta de um jeito e perde força conforme gasta. Um cuidado devolve a peça a 100%.</p>
+    <div class="tabela">
+      <table>
+        <thead><tr><th scope="col">Peça</th><th scope="col">O que gasta</th><th scope="col">O que acontece</th><th scope="col">Cuidado</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Barco</th><td>O casco, a cada tonelada</td><td>Leva menos carga, até a metade</td><td>Consertar</td></tr>
+          <tr><th scope="row">Pescador</th><td>A energia, a cada hora no mar</td><td>Pesca mais devagar, até a metade</td><td>Alimentar</td></tr>
+          <tr><th scope="row">Vara</th><td>A linha, a cada tonelada</td><td>O raro escapa; com a linha a 0%, nenhum é fisgado</td><td>Trocar linha</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Peças mais raras gastam mais devagar. O Passe do Porto deixa a guilda cuidar de tudo por 30 dias: nada gasta, e o conjunto fica travado na vaga.</p>
+  </section>
+
+  <section class="camada tempestade" id="tempestade" data-camada="fundo" aria-labelledby="t-tempestade">
+    <h2 id="t-tempestade">Dia de tempestade</h2>
+    <p>Em 40% dos dias do jogo cai uma tempestade de 2 a 5 horas. Ela é sorteada pelo dia, vale para todos os jogadores e acontece com o jogo aberto ou fechado.</p>
+    <ul class="lista">
+      <li>A pesca fica 40% mais lenta, e o casco gasta o dobro.</li>
+      <li>O peixe raro fica 3 vezes mais fácil de fisgar.</li>
+      <li>O Seu Sardinha se abriga no barracão.</li>
+    </ul>
+    <figure class="quadro largo"><div class="moldura"><img src="img/cenas/tempestade.png" width="1600" height="900" loading="lazy" alt="O porto na tempestade: chuva forte, ondas altas, o farol aceso em plena luz do dia e as janelas da vila iluminadas."></div><figcaption>Na tempestade o céu fecha, as ondas crescem e o farol acende mesmo de dia.</figcaption></figure>
+    <p>Um aviso no porto anuncia a próxima tempestade com até 24 horas de antecedência. Cabe a você decidir se manda a frota ou espera o tempo abrir.</p>
+  </section>
+
+  <section class="camada lixo" id="lixo" data-camada="fundo" aria-labelledby="t-lixo">
+    <h2 id="t-lixo">Lixo no mar</h2>
+    <p>A cada 15 a 45 minutos do jogo, um morador joga lixo no mar: garrafa, lata, sacola, pneu ou caixa. A correnteza leva a peça até um ponto sorteado, onde ela fica boiando com um contorno verde-musgo e a água suja em volta.</p>
+    <p>Cada peça na água deixa o peixe raro 2% mais difícil, até 30 peças. O lixo também se acumula com o jogo fechado.</p>
+    <aside class="personagem" aria-labelledby="t-tiao">
+      <img class="px" src="img/personagens/seu-tiao-gari.png" width="200" height="200" alt="Seu Tião: uniforme laranja com faixas refletivas, boné e vassoura.">
+      <div>
+        <h3 id="t-tiao">Seu Tião, o gari do porto</h3>
+        <p>Você recolhe o lixo com um clique, ou chama o Seu Tião. Ele anda pela orla e, quando alguém vai jogar lixo, corre e pega da mão da pessoa. O que já caiu na água ele recolhe de bote, peça por peça, e volta ao cais quando o mar fica limpo.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="camada som" id="som" data-camada="fundo" aria-labelledby="t-som">
+    <h2 id="t-som">O som do porto</h2>
+    <p>Todo o som é gerado na hora, sem arquivos de áudio. O mar soa o tempo todo; de dia passam gaivotas, à noite cantam grilos, e um sino de boia toca ao longe.</p>
+    <p>A música é uma bossa calma que muda com a hora: mais leve de dia, mais lenta e em tom menor à noite. Na tempestade entram chuva, vento e trovão.</p>
+  </section>
+
+  <div class="borda-rocha" aria-hidden="true"></div>
+
+  <section class="camada rocha" id="aberto" data-camada="rocha" aria-labelledby="t-aberto">
+    <h2 id="t-aberto">O que ainda está em aberto</h2>
+    <p>Três pontos ficam para depois, e a economia vai ganhar um documento próprio.</p>
+    <ul class="lista">
+      <li><strong>Rede de lançamento:</strong> ainda não decidida. O alvo provisório é a Solana.</li>
+      <li><strong>Economia:</strong> o token do jogo, os preços, o mercado de peixes e o saque não entram neste documento.</li>
+      <li><strong>Seu Tião:</strong> falta decidir como ele é contratado e se fica para sempre ou por um tempo.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="nuvens">
+  <div class="dentro">
+    <img class="px" src="img/marca/logo.png" width="1110" height="186" alt="Sleepy Pier">
+    <p><a href="./">Voltar ao site</a> ou <a href="./#jogar">jogar a demo</a>.</p>
+  </div>
+</footer>
+
+<script>
+// a régua acende a camada da seção que está no meio da tela
+(() => {
+  const links = [...document.querySelectorAll('.regua a')];
+  const secoes = [...document.querySelectorAll('main [data-camada]')];
+  const marca = camada => links.forEach(a => a.setAttribute('aria-current', String(a.dataset.camada === camada)));
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) marca(e.target.dataset.camada);
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  secoes.forEach(s => io.observe(s));
+  marca('ceu');
+})();
+</script>
+</body>
+</html>
